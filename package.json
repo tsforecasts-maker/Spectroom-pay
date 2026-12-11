@@ -2,7 +2,7 @@
   "name": "spectroom-pay",
   "private": true,
   "scripts": {
-    "test": "node --test test/screenshot-offers.test.mjs"
+    "test": "node --test test/*.test.mjs"
   },
   "devDependencies": {
     "jsdom": "^26.1.0"

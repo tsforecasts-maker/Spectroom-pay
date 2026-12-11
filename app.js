@@ -20,8 +20,14 @@
       o1: "1 screenshot", o10: "10 screenshots", otop: "Balance",
       scr_note: "Screenshots and balance are credited to your account in the bot when you activate the key. The balance is used only for screenshots and is not withdrawable. Minimum top-up: 10 USDT. Payment: crypto only (USDT/USDC).",
       nav_chart: "📈 Web chart", ch_title: "📈 Web chart", ch_desc: "The current iSpectrum projection lines and background phase on a live M30 chart, with the same panel as the MT4 indicator. Two instruments are open for free; the others open with your access key.", ch_open: "Open the chart",
-      how_title: "How it works", how1: "Choose an option and pay on the Crypto Pay page (the licence can also be paid by card on Whop).", how2: "Return to this page: your access key appears here.",
+      how_title: "How it works", how1: "Choose an option and pay on the Crypto Pay page (the licence can also be paid by card on Whop).", how2: "Tap the return button after paying: your access key appears here (it works in any browser).",
       how3: "Tap “Open bot with key”, or send the key to @iSpectrumAccessBot → 🔑 Activate key.",
+      pay_hint: "After paying, tap the button on the payment page to come back here (“Return” or “Open”, it works in any browser): your access key appears on this page. Paying from Telegram? Use the button in @iSpectrumAccessBot and your licence activates there by itself.",
+      tglink: "✅ Your Telegram account is linked. After payment the licence is activated automatically in @iSpectrumAccessBot, with the Private Research invite. No key needed.",
+      pend_hint: "Paid already? Tap the return button on the payment page, or just wait: this page updates by itself.",
+      linked_paid: "Your Telegram account is linked, so the licence is activated automatically: check @iSpectrumAccessBot for the confirmation and the Private Research invite. The key below is only a backup.",
+      activated: "✅ Payment received and the licence is activated in @iSpectrumAccessBot. The Private Research invite is in the bot chat.", open_bot_plain: "Open @iSpectrumAccessBot",
+      nolink: "We could not find this order in this browser. Open the return link from the payment page (“Return” or “Open”) on the same device, or write to @iSpectrumAccessBot with your payment details and we will activate your licence manually.",
       st_title: "Your order", wait: "Waiting for payment confirmation…", waitnote: "This page checks the status automatically. You can close it and come back later on this device.",
       paid: "Payment received. Your access key:", copy: "Copy key", copied: "Copied", open_bot: "Open bot with key",
       keynote: "The key can be used once. Keep it private until you activate it. Manual entry: @iSpectrumAccessBot → 🔑 Activate key.",
@@ -47,8 +53,14 @@
       o1: "1 скриншот", o10: "10 скриншотов", otop: "Баланс",
       scr_note: "Скриншоты и баланс зачисляются на ваш аккаунт в боте при активации ключа. Баланс используется только для скриншотов и не выводится. Минимальное пополнение: 10 USDT. Оплата: только криптовалютой (USDT/USDC).",
       nav_chart: "📈 Веб-график", ch_title: "📈 Веб-график", ch_desc: "Текущие линии проекции iSpectrum и фон фаз на живом графике M30, с той же панелью, что в индикаторе MT4. Два инструмента открыты бесплатно, остальные — по вашему ключу доступа.", ch_open: "Открыть график",
-      how_title: "Как это работает", how1: "Выберите вариант и оплатите на странице Crypto Pay (лицензию можно оплатить и картой на Whop).", how2: "Вернитесь на эту страницу: здесь появится ключ доступа.",
+      how_title: "Как это работает", how1: "Выберите вариант и оплатите на странице Crypto Pay (лицензию можно оплатить и картой на Whop).", how2: "После оплаты нажмите кнопку возврата: здесь появится ключ доступа (работает в любом браузере).",
       how3: "Нажмите «Открыть бот с ключом» или отправьте ключ в @iSpectrumAccessBot → 🔑 Активировать ключ.",
+      pay_hint: "После оплаты нажмите кнопку на странице оплаты, чтобы вернуться сюда («Вернуться» или «Открыть», работает в любом браузере): здесь появится ключ доступа. Платите из Telegram? Нажмите кнопку в @iSpectrumAccessBot, и лицензия активируется там сама.",
+      tglink: "✅ Ваш аккаунт Telegram привязан. После оплаты лицензия активируется автоматически в @iSpectrumAccessBot, с приглашением в Private Research. Ключ вводить не нужно.",
+      pend_hint: "Уже оплатили? Нажмите кнопку возврата на странице оплаты или просто подождите: страница обновится сама.",
+      linked_paid: "Аккаунт Telegram привязан, поэтому лицензия активируется автоматически: подтверждение и приглашение в Private Research придут в @iSpectrumAccessBot. Ключ ниже — только запасной.",
+      activated: "✅ Оплата получена, лицензия активирована в @iSpectrumAccessBot. Приглашение в Private Research — в чате с ботом.", open_bot_plain: "Открыть @iSpectrumAccessBot",
+      nolink: "Не удалось найти этот заказ в этом браузере. Откройте ссылку возврата со страницы оплаты («Вернуться» или «Открыть») на том же устройстве, либо напишите в @iSpectrumAccessBot с данными платежа, и мы активируем лицензию вручную.",
       st_title: "Ваш заказ", wait: "Ожидаем подтверждение оплаты…", waitnote: "Страница проверяет статус автоматически. Можно закрыть её и вернуться позже на этом устройстве.",
       paid: "Оплата получена. Ваш ключ доступа:", copy: "Скопировать ключ", copied: "Скопировано", open_bot: "Открыть бот с ключом",
       keynote: "Ключ можно использовать один раз. Не передавайте его до активации. Вручную: @iSpectrumAccessBot → 🔑 Активировать ключ.",
@@ -62,6 +74,13 @@
   var qs = new URLSearchParams(location.search);
   var lang = qs.get("lang") || localStorage.getItem("isp_lang") || ((navigator.language || "").slice(0, 2) === "ru" ? "ru" : "en");
   if (!T[lang]) lang = "en";
+  // ---- optional Telegram link: ?tg=<id>&sg=<signature> comes only from the bot's "Pay with crypto" button; shop verifies the signature
+  var tgLink = null;
+  try {
+    var tq = qs.get("tg"), sq = qs.get("sg");
+    if (/^[0-9]{3,15}$/.test(tq || "") && /^[0-9a-f]{32}$/.test(sq || "")) { tgLink = { tg: tq, sg: sq, at: Date.now() }; try { localStorage.setItem("isp_tg", JSON.stringify(tgLink)); } catch (e2) { /* keep in memory */ } }
+    else { var tl = JSON.parse(localStorage.getItem("isp_tg") || "null"); if (tl && Date.now() - tl.at < 7 * 86400000) tgLink = tl; }
+  } catch (e) { /* storage blocked: the link still works for this page view */ }
   var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   function t(k) { return T[lang][k]; }
   // card payments (Whop) are for the 30-day licence only; screenshots and balance are crypto only
@@ -78,6 +97,7 @@
       else if (k === "lead") k = scrSalesOn ? "lead_on" : "lead";
       node.textContent = T[lang][k];
     });
+    var tgn = $("#tglink"); if (tgn) tgn.hidden = !tgLink;
     $$(".lang button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-lang") === lang); });
     if (current) showStatus(current.last);
   }
@@ -92,8 +112,12 @@
     var box = $("#st_body"); box.textContent = ""; $("#status").classList.add("show");
     if (!s) { box.appendChild(el("p", null, "")).appendChild(el("span", "spin")); box.lastChild.appendChild(document.createTextNode(t("wait"))); return; }
     box.appendChild(el("p", "note", (t("what")[s.product] || "") + (s.usd ? " · " + s.usd + " USD" : "")));
-    if (s.status === "paid" && s.key) {
+    if (s.status === "paid" && s.activated) {
+      box.appendChild(el("p", "ok", t("activated")));
+      var ab = el("a", "btn", t("open_bot_plain")); ab.href = "https://t.me/" + BOT; ab.rel = "noopener"; box.appendChild(ab);
+    } else if (s.status === "paid" && s.key) {
       box.appendChild(el("p", "ok", t("paid")));
+      if (s.linked) box.appendChild(el("p", "note", t("linked_paid")));
       box.appendChild(el("div", "keybox", s.key));
       var row = el("div", "row");
       var c = el("button", "btn alt", t("copy"));
@@ -105,6 +129,7 @@
       var p = el("p"); p.appendChild(el("span", "spin")); p.appendChild(document.createTextNode(t("wait"))); box.appendChild(p);
       if (s.pay_url) { var b = el("a", "btn alt", t("payagain")); b.href = s.pay_url; b.rel = "noopener noreferrer"; box.appendChild(b); }
       box.appendChild(el("p", "note", t("waitnote")));
+      box.appendChild(el("p", "note", t("pend_hint")));
     } else if (s.status === "expired") box.appendChild(el("p", "err", t("expired")));
     else box.appendChild(el("p", "err", t("failed")));
   }
@@ -124,6 +149,7 @@
   function start(product, method, usd) {
     if (product !== "sub30" && ($("#scr_card").hidden || sel.p !== product)) return;
     var body = { product: product, method: method, lang: lang }; if (usd) body.usd = usd;
+    if (tgLink) { body.tg = tgLink.tg; body.sg = tgLink.sg; }
     $("#status").classList.add("show"); $("#st_body").textContent = t("starting");
     fetch(API + "/order", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().then(function (j) { return { code: r.status, j: j }; }); })
@@ -206,7 +232,17 @@
   }).catch(function () { $("#closed").classList.add("show"); $$("[data-buy]").forEach(function (b) { b.disabled = true; }); hideScreenshotOffers(); });
   // ---- returning from a payment page (?o=<id>, Whop adds &payment=&status=) or a pending order from earlier
   render();
-  var oid = qs.get("o"), list = saved().filter(function (o) { return Date.now() - o.at < 3 * 86400000; });
-  var o = oid ? list.filter(function (x) { return String(x.id) === oid; })[0] : list[list.length - 1];
+  // The return link is ?o=<id>&t=<poll token>: it works in any browser (Telegram's in-app browser has no localStorage from the browser where the order started).
+  // The token is moved into localStorage and removed from the address bar.
+  var oid = qs.get("o"), tok = qs.get("t"), fromLink = null;
+  if (/^[0-9]{1,12}$/.test(oid || "") && /^[0-9a-f]{48}$/.test(tok || "")) {
+    fromLink = { id: Number(oid), token: tok, at: Date.now() };
+    var stored = false;
+    try { var l0 = saved().filter(function (x) { return String(x.id) !== oid; }); l0.push(fromLink); save(l0); stored = true; } catch (e) { /* storage blocked: poll from memory */ }
+    if (stored) { try { qs.delete("t"); history.replaceState(null, "", location.pathname + "?" + qs.toString()); } catch (e) { /* keep URL */ } }
+  }
+  var list = saved().filter(function (o) { return Date.now() - o.at < 3 * 86400000; });
+  var o = fromLink || (oid ? list.filter(function (x) { return String(x.id) === oid; })[0] : list[list.length - 1]);
   if (o && (oid || Date.now() - o.at < 2 * 3600000)) poll(o, qs.get("payment"));
+  else if (oid) { $("#status").classList.add("show"); var nb = $("#st_body"); nb.textContent = ""; nb.appendChild(el("p", "err", t("nolink"))); }
 })();
