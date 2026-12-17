@@ -271,16 +271,19 @@
         addLine(id, l.color, pre ? 1 : width, pre ? 1 : l.style); parts.push({ id: id, item: nm, pts: acc[id] });
       });
       if (nm === "Intraday") parts = envParts.concat(parts);
-      var r = range(parts.map(function (q) { return q.pts; })), fitHi = 0;
+      // v11: the envelope has its own screen range in MT4 (SpDrawSelfSimEnvelope); it must not squeeze the Intraday line
+      var scaleParts = nm === "Intraday" ? parts.filter(function (q) { return q.item !== "Envelope"; }) : parts;
+      var r = range(scaleParts.map(function (q) { return q.pts; })), fitHi = 0;
       // v6 (MT5 1.20 parity): Stable / Comp screen range = points up to the end of the W-LBC week only
-      if (nm === "Stable" || nm === "Comp") {
-        var anc = wl || 0, first = 0;
+      // v11 (MT4 admin 1.101/1.102): Intraday uses the same rule with the I-LBC week
+      if (nm === "Stable" || nm === "Comp" || nm === "Intraday") {
+        var anc = nm === "Intraday" ? (l.lbc || (l.points.length ? l.points[0][0] : 0)) : (wl || 0), first = 0;
         for (var i = 0; i < l.points.length; i++) { var tq = l.points[i][0]; if (tq > anc && (!w5 || !isWeekend(tq))) { first = tq; break; } }
         if (first) {
           var fd = new Date(first * 1000), back = (fd.getUTCDay() + 6) % 7;
           var mon = first - back * 86400 - fd.getUTCHours() * 3600 - fd.getUTCMinutes() * 60 - fd.getUTCSeconds();
           fitHi = mon + (w5 ? 5 : 7) * 86400 - 1;
-          var win = parts.map(function (q) { return q.pts.filter(function (x) { return x.time <= fitHi && (!w5 || !isWeekend(x.time)); }); });
+          var win = scaleParts.map(function (q) { return q.pts.filter(function (x) { return x.time <= fitHi && (nm === "Intraday" || !w5 || !isWeekend(x.time)); }); });
           var rw = range(win);
           if (isFinite(rw[0]) && rw[1] > rw[0]) r = rw; else fitHi = 0;
         }
@@ -310,12 +313,24 @@
     layers.forEach(function (L) {
       var vmin = L.vmin, vmax = L.vmax;
       // v6 (MT5 1.21): Stable also takes in every point on screen now, so it never leaves the window
-      if ((L.name === "Stable" || L.name === "Comp") && L.fitHi && vr) L.parts.forEach(function (q) { q.pts.forEach(function (x) {
+      if ((L.name === "Stable" || L.name === "Comp" || L.name === "Intraday") && L.fitHi && vr) L.parts.forEach(function (q) { if (q.item === "Envelope") return; q.pts.forEach(function (x) {
         if (x.v == null || x.time <= L.fitHi || x.time < vr.from || x.time > vr.to) return;
         if (x.v < vmin) vmin = x.v; if (x.v > vmax) vmax = x.v; }); });
       var sp = vmax - vmin;
       var f = !L.screen ? function (v) { return v; } : sp > 0 ? function (v) { return lo + (v - vmin) / sp * (hi - lo); } : function () { return (lo + hi) / 2; };
-      L.parts.forEach(function (q) { series[q.id].s.setData(q.pts.map(function (x) { return x.v == null ? { time: x.time } : { time: x.time, value: f(x.v) }; })); });
+      // v11: envelope mapped by its own range (hi + lo, same week / on-screen rule), as MT4 SpDrawSelfSimEnvelope
+      var fe = f;
+      if (L.name === "Intraday" && L.screen) {
+        var emin = Infinity, emax = -Infinity;
+        L.parts.forEach(function (q) { if (q.item !== "Envelope") return; q.pts.forEach(function (x) {
+          if (x.v == null) return;
+          if (L.fitHi && x.time > L.fitHi && !(vr && x.time >= vr.from && x.time <= vr.to)) return;
+          if (x.v < emin) emin = x.v; if (x.v > emax) emax = x.v; }); });
+        if (emin === Infinity) L.parts.forEach(function (q) { if (q.item !== "Envelope") return; q.pts.forEach(function (x) { if (x.v == null) return; if (x.v < emin) emin = x.v; if (x.v > emax) emax = x.v; }); });
+        var esp = emax - emin;
+        if (emin !== Infinity) fe = esp > 0 ? function (v) { return lo + (v - emin) / esp * (hi - lo); } : function () { return (lo + hi) / 2; };
+      }
+      L.parts.forEach(function (q) { var fq = q.item === "Envelope" ? fe : f; series[q.id].s.setData(q.pts.map(function (x) { return x.v == null ? { time: x.time } : { time: x.time, value: fq(x.v) }; })); });
     });
   }
   var remapTimer = null;
